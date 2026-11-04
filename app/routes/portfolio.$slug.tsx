@@ -82,7 +82,10 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
 
 export default function PortfolioDetailPage() {
   const { portfolio } = useLoaderData<typeof loader>();
-  const [activeImage, setActiveImage] = useState<string | null>(null);
+  const [activeImage, setActiveImage] = useState<{
+    src: string;
+    caption: string;
+  } | null>(null);
 
   // 3. 구글 스키마 (JSON-LD)
   const jsonLd = {
@@ -90,7 +93,7 @@ export default function PortfolioDetailPage() {
     "@type": "CreativeWork",
     name: portfolio.title,
     description: portfolio.description,
-    image: [portfolio.thumb, ...portfolio.images.map((img) => img)],
+    image: [portfolio.thumb, ...portfolio.images],
     dateCreated: portfolio.projectDate,
     genre: portfolio.category,
     keywords: portfolio.category.join(", "),
@@ -252,7 +255,12 @@ export default function PortfolioDetailPage() {
             {portfolio.images.map((img, idx) => (
               <figure
                 key={idx}
-                onClick={() => setActiveImage(img)}
+                onClick={() =>
+                  setActiveImage({
+                    src: img,
+                    caption: portfolio.imageCaptions?.[idx] ?? "",
+                  })
+                }
                 className="group relative cursor-pointer overflow-hidden bg-zinc-900 border border-zinc-800 hover:border-zinc-500 transition-colors duration-300 rounded-sm"
               >
                 {/* 작은 너비의 이미지에 최적화된 4:3 아스펙트 비율 */}
@@ -261,7 +269,7 @@ export default function PortfolioDetailPage() {
                     src={img}
                     blurSrc={img}
                     alt={
-                      portfolio.imagecaptions[idx] || `공정 이미지 ${idx + 1}`
+                      portfolio.imageCaptions[idx] || `공정 이미지 ${idx + 1}`
                     }
                   />
 
@@ -273,9 +281,9 @@ export default function PortfolioDetailPage() {
                   </div>
                 </div>
 
-                {portfolio.imagecaptions[idx] && (
+                {portfolio.imageCaptions[idx] && (
                   <figcaption className="p-3 text-xs font-mono text-zinc-400 bg-zinc-950 border-t border-zinc-900 truncate">
-                    {portfolio.imagecaptions[idx]}
+                    {portfolio.imageCaptions[idx]}
                   </figcaption>
                 )}
               </figure>
@@ -304,7 +312,7 @@ export default function PortfolioDetailPage() {
               {/* 원본/확대 이미지 */}
               <div className="relative w-full max-h-[80vh] overflow-hidden rounded-sm border border-zinc-800 bg-zinc-950 flex items-center justify-center">
                 <img
-                  src={activeImage}
+                  src={activeImage.src}
                   alt={activeImage.caption || "확대 이미지"}
                   className="max-h-[80vh] w-auto object-contain"
                 />
