@@ -1,12 +1,6 @@
 import { z } from "zod";
 import { ObjectId } from "mongodb";
 
-// 📸 이미지 갤러리 내장 타입 스키마 (url + caption)
-export const PortfolioImageSchema = z.object({
-  url: z.string(),
-  caption: z.string().optional(),
-});
-
 // 📁 포트폴리오 전체 스키마
 export const PortfolioSchema = z.object({
   _id: z.union([z.instanceof(ObjectId), z.string()]),
@@ -21,7 +15,8 @@ export const PortfolioSchema = z.object({
   blurThumb: z.string(),
 
   // 📸 갤러리 이미지 (객체 배열로 변경됨)
-  images: z.array(PortfolioImageSchema).default([]),
+  images: z.array(z.string()).default([]),
+  imageCaptions: z.array(z.string()).default([]),
 
   // 🛠️ 제작 스펙
   material: z.array(z.string()).default([]),
@@ -46,5 +41,4 @@ export const PortfolioSchema = z.object({
   updatedAt: z.coerce.date().optional(),
 });
 
-export type PortfolioImage = z.infer<typeof PortfolioImageSchema>;
 export type Portfolio = z.infer<typeof PortfolioSchema>;
