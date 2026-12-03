@@ -48,7 +48,7 @@ const ReverseUnderlineText: React.FC<Props> = ({
     }
   };
 
-  const emojiSize = size === "lg" ? 30 : size === "md" ? 24 : 20;
+  const emojiSize = size === "lg" ? 30 : size === "md" ? 20 : 14;
   const fontSize =
     size === "lg" ? "text-4xl" : size === "md" ? "text-2xl" : "text-lg";
   const textColor = color === "white" ? "text-white" : "text-black";
@@ -60,7 +60,7 @@ const ReverseUnderlineText: React.FC<Props> = ({
       onMouseEnter={triggerAnimation}
     >
       <div
-        className={`flex gap-2 items-center justify-center ${textColor} font-bold`}
+        className={`flex gap-2 items-center justify-center ${textColor} font-light`}
       >
         <CornerDownRight size={emojiSize} />
         <div className={fontSize}>{label}</div>

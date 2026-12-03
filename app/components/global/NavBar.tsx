@@ -71,7 +71,7 @@ const Navbar = () => {
                   <UnderlineText to="/" label="Home" />
                   <UnderlineText to="/contact" label="Contact" />
                   <UnderlineText to="/portfolio" label="Portfolio" />
-                  <UnderlineText to="/aboutus" label="About" />
+                  <UnderlineText to="/column" label="Column" />
                 </motion.div>
               )}
             </AnimatePresence>

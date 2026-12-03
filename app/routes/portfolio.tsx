@@ -56,7 +56,15 @@ export const loader = async ({ request }: Route.LoaderArgs) => {
 
   const total = await db.collection<Portfolio>("Portfolio").countDocuments();
 
-  return { portfolios, total };
+  return {
+    portfolios: portfolios.map((portfolio) => ({
+      ...portfolio,
+      _id: portfolio._id.toString(),
+      createdAt: portfolio.createdAt?.toISOString(),
+      updatedAt: portfolio.updatedAt?.toISOString(),
+    })),
+    total,
+  };
 };
 
 export default function PortfolioPage() {
@@ -102,11 +110,11 @@ export default function PortfolioPage() {
       />
 
       <Container>
-        <PaddingSection size="xl" />
+        <PaddingSection size="lg" />
 
         {/* 3. SEO용 H1 헤딩 및 sr-only 보완 */}
         <header>
-          <h1 className="text-9xl">Portfolio</h1>
+          <h1 className="text-8xl">Portfolio</h1>
           <p className="sr-only">
             위브먼트 FRP·캐릭터·인형탈·에어 조형물 맞춤 제작 포트폴리오 모음
           </p>
@@ -169,7 +177,11 @@ export default function PortfolioPage() {
       >
         <div className="flex flex-wrap">
           {portfolios.map((portfolio, i) => (
-            <Link to={`/portfolio/${portfolio.slug}`} className="w-1/2 h-full">
+            <Link
+              to={`/portfolio/${portfolio.slug || portfolio._id}`}
+              className="w-1/2 h-full"
+              key={String(portfolio._id)}
+            >
               <article
                 className="group relative overflow-hidden aspect-video"
                 key={i}
